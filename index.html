@@ -164,7 +164,7 @@ button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold
 
     <div class="card">
       <h2>把解析帶去問老師</h2>
-      <p class="muted">選一個主題，複製提問後貼到官方 LINE，就能接續做一對一諮詢。</p>
+      <p class="muted">選一個主題，點「一鍵傳送」打開 LINE 選官方帳號送出，就能接續做一對一諮詢；也可以複製提問自己貼上。</p>
       <div class="field" style="margin-bottom:12px"><label for="topic">我想請教的主題</label>
       <select id="topic">
         <option value="overall">整體課題</option>
@@ -172,7 +172,7 @@ button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold
         <option value="relationship">感情與人際</option>
       </select></div>
       <textarea id="message" rows="4" readonly></textarea>
-      <div style="margin-top:12px"><button class="copy" id="copy" type="button">複製提問</button> <span id="copy-status" class="muted"></span></div>
+      <div style="margin-top:12px"><button class="copy" id="send-line" type="button" style="background:#06c755;color:#fff;border:none">一鍵傳送到官方 LINE</button> <button class="copy" id="copy" type="button">複製提問</button> <span id="copy-status" class="muted"></span></div>
     </div>
   </section>
 </main>
@@ -389,6 +389,7 @@ quiz.addEventListener("submit",e=>{
   formError.hidden=true;
   render(y,m,d,fy);
 });
+get("send-line").addEventListener("click",()=>{ if(!reading) return; window.open("https://line.me/R/msg/text/?"+encodeURIComponent(message.value),"_blank"); });
 get("copy").addEventListener("click",async()=>{
   try{ await navigator.clipboard.writeText(message.value); }
   catch{ message.focus(); message.select(); }
