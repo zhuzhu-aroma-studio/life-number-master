@@ -397,5 +397,22 @@ get("copy").addEventListener("click",async()=>{
 });
 get("example").textContent="例如 1970 年 7 月 17 日出生：主性格 5，事業動機碼 876、內在家庭碼 178、坐鎮碼 685。";
 </script>
+
+<script>
+(function(){
+  var END = new Date("2027-01-09T23:59:59+08:00").getTime();
+  if (Date.now() > END) {
+    document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><div style="font-size:1.6rem;letter-spacing:.2em;color:#c9a24d;margin-bottom:14px">免費試用已結束</div><p style="color:#b8a888;line-height:1.9">天賦數字全息圖的限時免費開放已於 2027 年 1 月 9 日結束。<br>想繼續看完整解析，歡迎使用完整報告版。</p><p style="margin-top:22px"><a href="https://zhuzhu-aroma-studio.github.io/life-number-report-Liuyu7927/" style="display:inline-block;border:1.5px solid #c9a24d;color:#c9a24d;border-radius:999px;padding:10px 26px;text-decoration:none;letter-spacing:.1em">前往完整報告版</a></p></div></div>';
+    return;
+  }
+  var main = document.querySelector('main');
+  if (main) {
+    var bar = document.createElement('div');
+    bar.style.cssText = 'text-align:center;padding:10px 14px;margin:0 auto 18px;max-width:640px;border:1px solid #c9a24d;border-radius:10px;color:#c9a24d;letter-spacing:.12em;font-size:.95rem';
+    bar.textContent = '限時免費開放至 2027 年 1 月 9 日';
+    main.insertBefore(bar, main.firstChild);
+  }
+})();
+</script>
 </body>
 </html>
