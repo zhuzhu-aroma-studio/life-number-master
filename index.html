@@ -3,86 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121017">
+<meta name="theme-color" content="#f4ecdd">
 <meta name="description" content="輸入出生年月日，繪製你的天賦數字全息圖：主性格、事業動機碼、內在家庭碼、坐鎮碼與三個人生階段的完整解析。">
-<title>數字主人｜天賦數字全息圖</title>
+<title>天賦數字全息圖・完整報告｜MORI 沐裡 × LIU YU 琉御</title>
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
 <style>
-:root{color-scheme:dark;--bg:#121017;--panel:#201a26;--panel2:#1a1521;--line:#42374a;--ink:#f7edf4;--soft:#c7b9cb;--gold:#f3d4a4;--lilac:#dbbfef;--red:#ff6b6e;--green:#4ade80;--blue:#7aa7ff;--orange:#ffa04d;--teal:#4fd1a5;--serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
+:root{color-scheme:light;--bg:#f4ecdd;--bg2:#eee0c6;--panel:#fffdf7;--panel2:#faf3e4;--line:#d8c7a5;--ink:#3d2f21;--soft:#77644c;--gold:#8a6a35;--gold-soft:#b08d4f;--sage:#7d8c6f;--clay:#b26a45;--moss:#5f7350;--red:#b3402a;--line-green:#06c755;--serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 83% 4%,#312037 0,transparent 47rem),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#e9dcc0 0,transparent 46rem),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65}
 [hidden]{display:none!important}
 a{color:var(--gold)}
-.shell{width:min(1060px,calc(100% - 48px));margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.brand{font-family:var(--serif);font-size:1.35rem;letter-spacing:.35em;color:var(--gold)}
-.header-line{font-size:.88rem;color:var(--soft);flex-shrink:0}
-main{padding-block:52px 68px}
-.intro{position:relative;overflow:hidden;min-height:200px;display:grid;align-items:center;margin-bottom:30px}
-.intro-copy{position:relative;z-index:1}
+.shell{width:min(1060px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;background:rgba(244,236,221,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-wrap img{height:52px;width:auto;display:block}
+.brand-text{font-family:var(--serif);font-size:1.02rem;letter-spacing:.14em;color:var(--ink);white-space:nowrap;line-height:1.3}
+.brand-sub{font-size:.82rem;letter-spacing:.3em;color:var(--soft)}
+.header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.header-line{font-size:.88rem;color:var(--soft)}
+a.header-cta{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;padding:7px 18px;font-size:.92rem;font-weight:700;letter-spacing:.08em;text-decoration:none}
+a.header-cta:active{background:var(--gold);color:#fffdf7}
+@media (max-width:560px){.header-line{display:none}.brand-text{font-size:.9rem}.brand-wrap img{height:44px}}
+main{padding-block:56px 84px}
+.intro{margin-bottom:40px}
+.eyebrow{font-size:.85rem;letter-spacing:.3em;color:var(--gold);font-weight:700;margin-bottom:10px}
 h1,h2,h3,p{margin-top:0}
 h1,h2{font-family:var(--serif);letter-spacing:.05em}
-h1{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:650;line-height:1.18;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:650;line-height:1.18;margin-bottom:16px;color:var(--ink)}
 .intro p{color:var(--soft);font-size:1.05rem;margin-bottom:0;max-width:30em}
-.orbit{position:absolute;right:4%;top:50%;width:215px;aspect-ratio:1;transform:translateY(-50%);border:1px solid #a9848d76;border-radius:50%;display:grid;place-items:center;pointer-events:none}
-.orbit::before,.orbit::after{content:"";position:absolute;inset:16px;border:1px solid #a9848d58;border-radius:50%}
-.orbit::after{inset:40px;border-radius:0;transform:rotate(45deg)}
-.orbit span{font:4rem/1 Georgia,serif;color:#a9848d}
-.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:26px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:30px;margin-bottom:36px;box-shadow:0 2px 14px rgba(97,76,44,.06)}
 .card h2{font-size:1.45rem;margin-bottom:8px}
 .card h3{font-size:1.12rem;margin-bottom:6px;color:var(--gold);font-family:var(--serif);letter-spacing:.04em}
 .muted{color:var(--soft)}
 form.quiz{display:grid;gap:18px}
 .field label{display:block;font-size:.9rem;color:var(--soft);margin-bottom:6px;letter-spacing:.08em}
 .field-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-select,textarea{width:100%;background:#17131d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:1rem;font-family:inherit}
-button.go{background:var(--gold);color:#241a10;border:0;border-radius:999px;padding:13px 34px;font-size:1.05rem;font-weight:700;letter-spacing:.12em;cursor:pointer}
-button.go:hover{filter:brightness(1.07)}
-.error{color:#ff9c9e}
+select,textarea{width:100%;background:#fffef9;color:var(--ink);border:1px solid #a98f5f;border-radius:10px;padding:11px 12px;font-size:1rem;font-family:inherit}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--gold-soft);outline-offset:1px}
+button.go{background:var(--gold);color:#fffdf7;border:0;border-radius:999px;padding:13px 34px;font-size:1.05rem;font-weight:700;letter-spacing:.12em;cursor:pointer}
+button.go:hover{filter:brightness(1.08)}
+.error{color:var(--red)}
 .example{font-size:.92rem;color:var(--soft)}
 .chart-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:820px){.chart-wrap{grid-template-columns:1fr}.field-row{grid-template-columns:repeat(2,1fr)}}
-svg.chart{width:100%;height:auto;display:block}
+svg.chart{width:100%;height:auto;display:block;background:#fffdf7;border:1px solid var(--line);border-radius:14px}
 .code-list{display:grid;gap:14px}
-.code-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#17131d}
+.code-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fffef9}
 .code-item .code{font-family:Georgia,serif;font-size:1.9rem;letter-spacing:.18em;color:var(--gold);line-height:1.1}
 .code-item .cname{font-weight:700;margin:4px 0 2px}
 .code-item p{margin:0;color:var(--soft);font-size:.95rem}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:820px){.grid2{grid-template-columns:1fr}}
 .kv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.kv span{border:1px solid var(--line);border-radius:999px;padding:3px 13px;font-size:.9rem;color:var(--lilac)}
+.kv span{border:1px solid var(--gold-soft);border-radius:999px;padding:3px 13px;font-size:.9rem;color:var(--gold)}
 table.codes{width:100%;border-collapse:collapse;font-size:.95rem}
 table.codes th,table.codes td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 table.codes th{color:var(--soft);font-weight:600;white-space:nowrap}
 table.codes td.num{font-family:Georgia,serif;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
 ul.tight{margin:6px 0 6px 1.2em;padding:0}
 ul.tight li{margin-bottom:4px}
-details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#17131d}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fffef9}
 summary{cursor:pointer;color:var(--gold);font-weight:600}
-footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--soft);font-size:.88rem}
-.big-num{font-family:Georgia,serif;font-size:3.2rem;color:var(--green);line-height:1}
-.tagline{color:var(--lilac);letter-spacing:.1em}
-button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px 26px;font-size:.98rem;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);font-size:.88rem}
+footer .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+footer .foot-brand img{height:40px;width:auto}
+.big-num{font-family:Georgia,serif;font-size:3.2rem;color:var(--moss);line-height:1}
+.tagline{color:var(--gold);letter-spacing:.1em}
+button.copy{background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:10px 26px;font-size:.98rem;cursor:pointer}
+
+.report-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.report-nav a{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:.92rem;font-weight:700;text-decoration:none;background:rgba(255,253,247,.65)}
+.report-nav a:active{background:var(--gold);color:#fffdf7}
+/* ===== 付費牆 / 鎖定 / 列印報告 ===== */
+.locked-blur{filter:blur(10px);-webkit-filter:blur(10px);pointer-events:none;user-select:none;-webkit-user-select:none}
+#headline-codes .code-item:nth-child(n+2){filter:blur(10px);-webkit-filter:blur(10px);pointer-events:none;user-select:none;-webkit-user-select:none}
+.locked-section{position:relative;overflow:hidden}
+.lock-target{filter:blur(10px);-webkit-filter:blur(10px);pointer-events:none;user-select:none;-webkit-user-select:none}
+.lock-overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(244,236,221,.5);color:var(--gold);font-weight:700;letter-spacing:.06em;line-height:1.9}
+.lock-note{color:var(--gold);font-size:.95rem;margin:14px 0 0}
+body.unlocked .locked-blur,body.unlocked .lock-target,body.unlocked #headline-codes .code-item{filter:none;-webkit-filter:none;pointer-events:auto;user-select:auto;-webkit-user-select:auto}
+body.unlocked .lock-overlay,body.unlocked .lock-note{display:none}
+.paywall{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fdf6e7,#f7ecd2)}
+.paywall .price{font-family:Georgia,serif;font-size:2.4rem;color:var(--gold);line-height:1.1}
+.bank-box{border:1.5px dashed var(--gold);border-radius:12px;padding:14px 18px;background:#fffdf7;font-size:1.08rem;letter-spacing:.04em}
+.paywall input{width:100%;background:#fffef9;color:var(--ink);border:1px solid #a98f5f;border-radius:10px;padding:11px 12px;font-size:1.1rem;font-family:inherit;letter-spacing:.3em;text-align:center}
+button.pay{background:var(--line-green);color:#fff;border:0;border-radius:999px;padding:13px 30px;font-size:1.02rem;font-weight:700;cursor:pointer}
+button.pay.alt{background:var(--gold);color:#fffdf7}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;color:#111}
+  header,.intro,.no-print,.report-nav,#paywall,button,.lock-overlay,.lock-note,footer{display:none!important}
+  main{padding:0}
+  .shell{width:100%}
+  .card{border:1px solid #bbb;background:#fff!important;box-shadow:none;break-inside:avoid;margin-bottom:14px;padding:18px}
+  .card h3{color:#7a5b1e}
+  .muted,p,li,td{color:#222!important}
+  .code-item{background:#fff;border-color:#bbb}
+  .code-item .code,.big-num,td.num{color:#7a5b1e!important}
+  .kv span{color:#444;border-color:#999}
+  .tagline{color:#555}
+  body:not(.unlocked) .locked-blur,body:not(.unlocked) .lock-target,body:not(.unlocked) #headline-codes .code-item{filter:blur(6px)}
+  body.unlocked .locked-blur,body.unlocked .lock-target{filter:none!important}
+  #results .card{break-inside:avoid;background:#fff!important;color:#222!important}
+  #quiz,.example{display:none!important}
+  @page{margin:14mm}
+}
 </style>
 </head>
 <body>
 <div class="shell">
 <header>
-  <div class="brand">數字主人</div>
-  <div class="header-line">天賦數字 ・ 全息圖解析</div>
+  <div class="brand-wrap">
+    <img src="assets/logo-mark.png" alt="MR 品牌標誌">
+    <div>
+      <div class="brand-text">MORI 沐裡 × LIU YU 琉御</div>
+      <div class="brand-sub">AROMA &amp; CRYSTAL</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-line">天賦數字 ・ 全息圖解析</div>
+    <a class="header-cta" href="https://line.me/R/ti/p/@866lmthj" target="_blank" rel="noopener">官方 LINE</a>
+  </div>
 </header>
 <main>
   <section class="intro">
-    <div class="intro-copy">
-      <h1>探尋自我測驗</h1>
-      <p>輸入出生年月日，繪製專屬你的天賦數字全息圖——主性格、三組核心密碼與三個人生階段，一次看懂自己的生命風格。</p>
-    </div>
-    <div class="orbit" aria-hidden="true"><span>✦</span></div>
+    <div class="eyebrow">MORI 沐裡 × LIU YU 琉御</div>
+    <h1>探尋自我測驗</h1>
+    <p>輸入生日，算出你的主性格與天賦密碼。</p>
   </section>
 
-  <section class="card">
+  <section class="card no-print">
     <h2>輸入你的出生日期</h2>
-    <p class="muted">全息圖以西元（陽曆）生日計算：依「日、月、年」的順序排入八個數字，兩兩相加、層層堆疊成三角形。</p>
     <form class="quiz" id="quiz">
       <div class="field-row">
         <div class="field"><label for="birth-year">出生年</label><select id="birth-year" required><option value="">請選擇</option></select></div>
@@ -103,11 +154,15 @@ button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold
       <div class="chart-wrap">
         <div id="chart"></div>
         <div class="code-list" id="headline-codes"></div>
+        <p class="lock-note">🔒 內在家庭碼與坐鎮碼於完整報告解鎖。</p>
       </div>
-      <p class="muted" style="font-size:.9rem;margin-bottom:0">讀圖順序：先看中央的<strong>主性格</strong>（約主宰六成行為模式），再看左下（父系・動機）與右下（母系・能量）兩圓，最後看三角形外圍三個階段——左：工作・朋友（21–40 歲）、上：事業・發展（41–60 歲）、右：家庭・財富（60 歲以後）。</p>
     </div>
 
-    <div class="card">
+    <nav class="report-nav" aria-label="報告目錄">
+      <a href="#sec-main">主性格</a><a href="#paywall">解鎖完整報告</a><a href="#sec-codes">核心密碼</a><a href="#sec-stages">人生階段</a><a href="#sec-inner">內在密碼</a><a href="#sec-annual">流年數字</a><a href="#sec-ask">問老師</a>
+    </nav>
+
+    <div class="card" id="sec-main">
       <h2>主性格解析</h2>
       <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
         <div class="big-num" id="main-num"></div>
@@ -131,18 +186,45 @@ button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold
       <p><strong>財富風格：</strong><span id="main-wealth"></span></p>
     </div>
 
-    <div class="card">
+
+    <div class="card paywall" id="paywall">
+      <h2>完整報告｜解鎖全部解析</h2>
+      <p class="price">NT$ 200</p>
+      <div id="pay-locked">
+        <p class="bank-box">中國信託（822）<br>帳號 159540190855</p>
+        <p class="muted" style="font-size:.9rem">1. 匯款 NT$200 → 2. 末五碼與截圖傳官方 LINE（<a href="https://line.me/R/ti/p/@866lmthj" target="_blank" rel="noopener">@866lmthj</a>）→ 3. 輸入老師給的解鎖碼</p>
+        <div class="field"><label for="pay-my-last5">我的匯款帳號末五碼（5 位數字）</label>
+          <input id="pay-my-last5" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="請輸入末五碼"></div>
+        <p><button class="pay" id="pay-report" type="button" style="background:#06c755;color:#fff;border:none">傳送末五碼到官方 LINE 回報</button> <span class="error" id="pay-report-error"></span></p>
+        <p><button class="pay" id="pay-start" type="button">我已收到解鎖碼，輸入解鎖</button></p>
+        <div id="pay-step2" hidden>
+          <div class="field"><label for="pay-last5">解鎖碼（向老師索取）</label>
+          <input id="pay-last5" type="text" autocomplete="off" maxlength="8" placeholder="請輸入解鎖碼" style="text-transform:uppercase"></div>
+          <p style="margin-top:12px"><button class="pay alt" id="pay-confirm" type="button">確認解鎖</button> <span class="error" id="pay-error"></span></p>
+        </div>
+        <p class="muted" style="font-size:.9rem">解鎖狀態記在本裝置，換裝置需重新輸入解鎖碼。</p>
+      </div>
+      <div id="pay-unlocked" hidden>
+        <p>✅ 已解鎖完整報告<span id="pay-done-note"></span>。</p>
+        <p><button class="pay alt" id="download-report" type="button">下載完整報告（另存 PDF）</button></p>
+      </div>
+    </div>
+
+    <div class="card" id="sec-codes">
       <h2>三組核心密碼・逐組解析</h2>
       <div id="code-details"></div>
     </div>
 
-    <div class="card">
+    <div class="card locked-section" id="sec-stages">
       <h2>三個人生階段</h2>
-      <div class="grid2" id="stages" style="grid-template-columns:repeat(3,1fr)"></div>
+      <div class="lock-target"><div class="grid2" id="stages" style="grid-template-columns:repeat(3,1fr)"></div></div>
+      <div class="lock-overlay">🔒 完整報告內容<br>匯款 NT$200 後解鎖</div>
     </div>
 
-    <div class="card">
+    <div class="card locked-section" id="sec-inner">
       <h2>內在密碼總覽</h2>
+      <div class="lock-overlay">🔒 完整報告內容<br>匯款 NT$200 後解鎖</div>
+      <div class="lock-target">
       <div class="grid2">
         <div><h3>潛意識密碼 <span id="sub-code" class="tagline"></span></h3><p id="sub-text"></p></div>
         <div><h3>外心密碼 <span id="outer-code" class="tagline"></span></h3><p id="outer-text"></p></div>
@@ -153,18 +235,24 @@ button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold
       <p id="missing-text"></p>
       <h3>十二組聯合密碼一覽</h3>
       <table class="codes"><thead><tr><th>密碼</th><th>組成</th><th>代表面向</th></tr></thead><tbody id="all-codes"></tbody></table>
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card locked-section" id="sec-annual">
       <h2 id="annual-label">流年數字</h2>
+      <div class="lock-overlay">🔒 完整報告內容<br>匯款 NT$200 後解鎖</div>
+      <div class="lock-target">
       <p><span class="big-num" id="annual-number" style="font-size:2.2rem"></span>　<strong id="annual-title"></strong></p>
       <p id="annual-detail"></p>
       <p><strong>年度練習：</strong><span id="annual-tip"></span></p>
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card locked-section no-print" id="sec-ask">
       <h2>把解析帶去問老師</h2>
-      <p class="muted">選一個主題，點「一鍵傳送」打開 LINE 選官方帳號送出，就能接續做一對一諮詢；也可以複製提問自己貼上。</p>
+      <div class="lock-overlay">🔒 解鎖完整報告後可使用<br>一鍵傳送官方 LINE</div>
+      <div class="lock-target">
+      <p class="muted">選主題，一鍵傳送到官方 LINE，或複製提問貼上。</p>
       <div class="field" style="margin-bottom:12px"><label for="topic">我想請教的主題</label>
       <select id="topic">
         <option value="overall">整體課題</option>
@@ -173,11 +261,13 @@ button.copy{background:transparent;color:var(--gold);border:1px solid var(--gold
       </select></div>
       <textarea id="message" rows="4" readonly></textarea>
       <div style="margin-top:12px"><button class="copy" id="send-line" type="button" style="background:#06c755;color:#fff;border:none">一鍵傳送到官方 LINE</button> <button class="copy" id="copy" type="button">複製提問</button> <span id="copy-status" class="muted"></span></div>
+      </div>
     </div>
   </section>
 </main>
 <footer>
-  <p>數字主人｜天賦數字全息圖僅供自我探索與諮詢參考，不構成醫療、投資或法律建議。計算方法為公開流傳之生命密碼全息圖算法，解析文字為彙整改寫之通用詮釋。</p>
+  <div class="foot-brand"><img src="assets/logo-mark.png" alt="MR 品牌標誌"><span>MORI 沐裡 × LIU YU 琉御｜AROMA &amp; CRYSTAL</span></div>
+  <p>本測驗僅供自我探索參考，不構成醫療、投資或法律建議。</p>
 </footer>
 </div>
 <script>
@@ -249,30 +339,30 @@ function codeText(code){
 
 /* ============ 全息圖（SVG，比照課程投影片版式） ============ */
 function chartSVG(r){
-  const num=(x,y,v,size,fill,anchor)=>`<text x="${x}" y="${y}" font-size="${size||34}" fill="${fill||'#7aa7ff'}" font-family="Georgia,serif" font-weight="700" text-anchor="${anchor||'middle'}">${v}</text>`;
-  const lab=(x,y,t,size,anchor)=>`<text x="${x}" y="${y}" font-size="${size||17}" fill="#ff8589" text-anchor="${anchor||'middle'}">${t}</text>`;
+  const num=(x,y,v,size,fill,anchor)=>`<text x="${x}" y="${y}" font-size="${size||34}" fill="${fill||'#7a5a38'}" font-family="Georgia,serif" font-weight="700" text-anchor="${anchor||'middle'}">${v}</text>`;
+  const lab=(x,y,t,size,anchor)=>`<text x="${x}" y="${y}" font-size="${size||17}" fill="#a85f43" text-anchor="${anchor||'middle'}">${t}</text>`;
   const pairs=[[r.A,r.B],[r.C,r.D],[r.E,r.F],[r.G,r.H]].map((p,i)=>{
     const x=174+i*76;
-    return `<rect x="${x}" y="472" width="64" height="38" fill="none" stroke="#ff6b6e" stroke-width="1.6"/><text x="${x+32}" y="499" font-size="21" fill="#f7edf4" font-family="Georgia,serif" text-anchor="middle">${p[0]}　${p[1]}</text>`;
+    return `<rect x="${x}" y="472" width="64" height="38" fill="none" stroke="#b26a45" stroke-width="1.6"/><text x="${x+32}" y="499" font-size="21" fill="#3d2f21" font-family="Georgia,serif" text-anchor="middle">${p[0]}　${p[1]}</text>`;
   }).join("");
   return `<svg class="chart" viewBox="0 0 640 528" role="img" aria-label="天賦數字全息圖">
   ${lab(408,52,"事業・發展")}${lab(408,74,"41-60歲")}
   ${num(320,50,r.R,36)}${num(293,94,r.Q)}${num(347,94,r.P)}
-  <line x1="252" y1="110" x2="388" y2="110" stroke="#ff6b6e" stroke-width="2.4"/>
+  <line x1="252" y1="110" x2="388" y2="110" stroke="#b26a45" stroke-width="2.4"/>
   ${lab(52,238,"工作・朋友")}${lab(52,260,"21-40歲")}
-  ${num(30,300,r.S)}${num(66,300,"=",26,"#f7edf4")}${num(102,300,r.X)}${num(140,300,r.W)}
-  <line x1="12" y1="314" x2="196" y2="314" stroke="#ff6b6e" stroke-width="2.4"/>
+  ${num(30,300,r.S)}${num(66,300,"=",26,"#3d2f21")}${num(102,300,r.X)}${num(140,300,r.W)}
+  <line x1="12" y1="314" x2="196" y2="314" stroke="#b26a45" stroke-width="2.4"/>
   ${lab(470,238,"家庭・財富")}${lab(470,260,"60歲-")}
-  ${num(462,300,r.V)}${num(500,300,r.U)}${num(534,300,"=",26,"#f7edf4")}${num(570,300,r.T)}
-  <line x1="444" y1="314" x2="628" y2="314" stroke="#ff6b6e" stroke-width="2.4"/>
-  <polygon points="320,128 108,432 532,432" fill="none" stroke="#ff6b6e" stroke-width="2.6"/>
-  <line x1="203" y1="292" x2="437" y2="292" stroke="#ff6b6e" stroke-width="2.2"/>
-  <line x1="156" y1="362" x2="484" y2="362" stroke="#ff6b6e" stroke-width="2.2"/>
-  <line x1="320" y1="292" x2="320" y2="432" stroke="#ff6b6e" stroke-width="2.2"/>
-  <circle cx="320" cy="238" r="80" fill="none" stroke="#ffa04d" stroke-width="2.6"/>
-  <circle cx="253" cy="356" r="73" fill="none" stroke="#4c9aff" stroke-width="2.6"/>
-  <circle cx="387" cy="356" r="73" fill="none" stroke="#3fb68b" stroke-width="2.6"/>
-  ${num(320,238,r.O,52,"#4ade80")}
+  ${num(462,300,r.V)}${num(500,300,r.U)}${num(534,300,"=",26,"#3d2f21")}${num(570,300,r.T)}
+  <line x1="444" y1="314" x2="628" y2="314" stroke="#b26a45" stroke-width="2.4"/>
+  <polygon points="320,128 108,432 532,432" fill="none" stroke="#b26a45" stroke-width="2.6"/>
+  <line x1="203" y1="292" x2="437" y2="292" stroke="#b26a45" stroke-width="2.2"/>
+  <line x1="156" y1="362" x2="484" y2="362" stroke="#b26a45" stroke-width="2.2"/>
+  <line x1="320" y1="292" x2="320" y2="432" stroke="#b26a45" stroke-width="2.2"/>
+  <circle cx="320" cy="238" r="80" fill="none" stroke="#c08a3e" stroke-width="2.6"/>
+  <circle cx="253" cy="356" r="73" fill="none" stroke="#7d8c6f" stroke-width="2.6"/>
+  <circle cx="387" cy="356" r="73" fill="none" stroke="#a67c52" stroke-width="2.6"/>
+  ${num(320,238,r.O,52,"#5f7350")}
   ${lab(320,272,"主性格",18)}
   ${num(268,330,r.M)}${num(372,330,r.N)}
   ${num(212,410,r.I)}${num(272,410,r.J)}${num(368,410,r.K)}${num(428,410,r.L)}
@@ -305,14 +395,14 @@ birthYear.addEventListener("change",updateDays);
 birthMonth.addEventListener("change",updateDays);
 
 const CODE_META=[
- ["IJM","事業動機碼","你在事業上起心動念的源頭：為什麼出發、靠什麼啟動。看懂它，就知道自己在哪種工作情境最容易進入狀態。"],
- ["KLN","內在家庭碼","你內在的安全感來源與家庭能量的根：原生家庭給你的底色，以及你建立自己家庭時最在意的事。"],
- ["MNO","坐鎮碼・生命目標","全圖的匯合點：主性格坐鎮的位置，指向這一生最想完成與被記得的樣子。"]
+ ["IJM","事業動機碼","事業的出發點與啟動方式。"],
+ ["KLN","內在家庭碼","內在安全感與家庭能量的根源。"],
+ ["MNO","坐鎮碼・生命目標","全圖匯合點：一生想完成的方向。"]
 ];
 const STAGE_META=[
- ["left","工作・朋友","21–40 歲","XWS","年輕時在職場與人際圈的運作方式：你怎麼被看見、怎麼累積第一批人脈與信用。"],
- ["top","事業・發展","41–60 歲","QPR","中年事業與帶人的格局：你如何從自己做得好，走向帶著一群人一起好。"],
- ["right","家庭・財富","60 歲以後","VUT","晚年的家庭與財富圖像：前半生種下的因，會在這個階段開花結果。"]
+ ["left","工作・朋友","21–40 歲","XWS","年輕時在職場與人際的運作方式。"],
+ ["top","事業・發展","41–60 歲","QPR","中年事業與帶人的格局。"],
+ ["right","家庭・財富","60 歲以後","VUT","晚年的家庭與財富圖像。"]
 ];
 const ALL_CODE_ROWS=[
  ["IJM","I・J・M","事業動機碼（父系・動機根源）"],["KLN","K・L・N","內在家庭碼（母系・能量根源）"],
@@ -326,6 +416,7 @@ function render(y,m,d,fy){
   const r=compute(y,m,d);
   const main=NUM[r.O];
   get("result-sub").textContent=`${y} 年 ${m} 月 ${d} 日出生｜生日數字（日・月・年）：${r.ds.split("").join(" ")}`;
+  window.__lastBirth=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   get("chart").innerHTML=chartSVG(r);
   get("headline-codes").innerHTML=CODE_META.map(([key,name,desc],i)=>
     `<div class="code-item"><div class="code">${r.codes[key]}</div><div class="cname">${i+1}) ${name}</div><p>${desc}</p></div>`).join("");
@@ -342,7 +433,8 @@ function render(y,m,d,fy){
   get("main-wealth").textContent=main.wealth;
   get("code-details").innerHTML=CODE_META.map(([key,name])=>{
     const c=r.codes[key];
-    return `<h3>${name}　<span class="tagline">${c}</span></h3><p>${codeText(c)}</p>`;
+    const cls=key==="IJM"?"":" locked-blur";
+    return `<div class="code-detail${cls}"><h3>${name}　<span class="tagline">${c}</span></h3><p>${codeText(c)}</p></div>`;
   }).join("");
   const stageNums={left:r.S, top:r.R, right:r.T};
   get("stages").innerHTML=STAGE_META.map(([pos,name,age,key,desc])=>{
@@ -350,14 +442,14 @@ function render(y,m,d,fy){
     return `<div><h3>${name}｜${age}</h3><p><span class="big-num" style="font-size:2rem">${n}</span>　<strong>${NUM[n].title}</strong>（${key}＝${r.codes[key]}）</p><p>${desc}</p><p class="muted">${codeText(r.codes[key])}</p></div>`;
   }).join("");
   get("sub-code").textContent=r.sub;
-  get("sub-text").textContent=`由星位 I・L・O 組成，代表不自覺的行為慣性：${codeText(r.sub)} 多數人對你的第一印象，往往來自這組密碼，而不是你自以為的樣子。`;
+  get("sub-text").textContent=`不自覺的行為慣性，也是別人對你的第一印象：${codeText(r.sub)}`;
   get("outer-code").textContent=r.outer;
   const outerRoot=red(r.S+r.R+r.T);
-  get("outer-text").textContent=`由三個階段的結果 S・R・T 組成，代表外在動向與價值觀，總和化為 ${outerRoot}（${NUM[outerRoot].title}型）：${codeText(r.outer)}`;
-  get("seven-text").textContent=`內三角的七個數字 I・J・K・L・M・N・O（${[r.I,r.J,r.K,r.L,r.M,r.N,r.O].join("、")}）對應七種情緒印記（喜、怒、哀、懼、愛、欲、惡），是先天性格的底層結構；其中出現次數越多的數字，能量越集中。`;
+  get("outer-text").textContent=`外在動向與價值觀，總和為 ${outerRoot}（${NUM[outerRoot].title}型）：${codeText(r.outer)}`;
+  get("seven-text").textContent=`內三角七數（${[r.I,r.J,r.K,r.L,r.M,r.N,r.O].join("、")}）對應七種情緒印記（喜、怒、哀、懼、愛、欲、惡）；出現越多次的數字，能量越集中。`;
   const present=new Set([r.I,r.J,r.K,r.L,r.M,r.N,r.O]);
   const missing=range(1,9).filter(n=>!present.has(n));
-  get("missing-text").innerHTML=missing.length?`你的內三角沒有出現 ${missing.join("、")}：`+missing.map(n=>`<br>・缺 ${n}（${DIGIT_SHORT[n]}）：${MISSING[n]}，這是後天可以刻意練習補上的面向。`).join(""):"你的內三角 1–9 數字齊全，能量分布完整，沒有明顯缺數；課題在於平衡，而不是補洞。";
+  get("missing-text").innerHTML=missing.length?`內三角沒有出現 ${missing.join("、")}：`+missing.map(n=>`<br>・缺 ${n}（${DIGIT_SHORT[n]}）：${MISSING[n]}。`).join(""):"內三角 1–9 齊全，沒有明顯缺數；課題在於平衡。";
   get("all-codes").innerHTML=ALL_CODE_ROWS.map(([key,comp,meaning])=>`<tr><td class="num">${r.codes[key]}</td><td>${comp}</td><td>${meaning}</td></tr>`).join("");
   const annualCalc=(()=>{ let t=String(fy).split("").reduce((s,x)=>s+Number(x),0)+String(m).split("").reduce((s,x)=>s+Number(x),0)+String(d).split("").reduce((s,x)=>s+Number(x),0); while(t>9)t=String(t).split("").reduce((s,x)=>s+Number(x),0); return t; })();
   const [at,ad,atip]=annualReadings[annualCalc-1];
@@ -375,7 +467,7 @@ function render(y,m,d,fy){
 function updateMessage(){
   if(!reading) return;
   const {life,annual,year,r}=reading;
-  message.value=`你好，我做了數字主人的天賦數字測驗。我的主性格是 ${life} 號，事業動機碼 ${r.codes.IJM}、內在家庭碼 ${r.codes.KLN}、坐鎮碼 ${r.codes.MNO}，${year} 年的流年數字是 ${annual}。\n${questions[get("topic").value]}`;
+  message.value=`你好，我做了天賦數字測驗（MORI 沐裡 × LIU YU 琉御）。我的主性格是 ${life} 號，事業動機碼 ${r.codes.IJM}、內在家庭碼 ${r.codes.KLN}、坐鎮碼 ${r.codes.MNO}，${year} 年的流年數字是 ${annual}。\n${questions[get("topic").value]}`;
   copyStatus.textContent="";
 }
 get("topic").addEventListener("change",updateMessage);
@@ -395,24 +487,57 @@ get("copy").addEventListener("click",async()=>{
   catch{ message.focus(); message.select(); }
   copyStatus.textContent="已複製提問（或已選取），開啟官方 LINE 後即可貼上。";
 });
+
+/* ===== 付費牆解鎖（匯款後自助流程，狀態存 localStorage） ===== */
+const UNLOCK_KEY="lnp_unlocked_v2", LAST5_KEY="lnp_code_v2";
+function applyUnlock(){
+  document.body.classList.add("unlocked");
+  const pl=get("pay-locked"), pu=get("pay-unlocked");
+  if(pl) pl.hidden=true;
+  if(pu) pu.hidden=false;
+  const l5=localStorage.getItem(LAST5_KEY);
+  if(l5) get("pay-done-note").textContent=`（解鎖碼 ${l5}）`;
+}
+try{
+  if(new URLSearchParams(location.search).has("reset")){ localStorage.removeItem(UNLOCK_KEY); localStorage.removeItem(LAST5_KEY); }
+  else if(localStorage.getItem(UNLOCK_KEY)==="1") applyUnlock();
+}catch(e){}
+get("pay-report").addEventListener("click",()=>{
+  const v=get("pay-my-last5").value.trim();
+  if(!/^\d{5}$/.test(v)){ get("pay-report-error").textContent="請輸入 5 位數字的末五碼。"; return; }
+  get("pay-report-error").textContent="";
+  const bd=(window.__lastBirth||"");
+  const msg=`我已匯款 NT$200（天賦數字完整報告）\n匯款帳號末五碼：${v}`+(bd?`\n我的生日：${bd}`:"")+((typeof reading!=="undefined"&&reading&&reading.life)?`\n我的主性格：${reading.life} 號`:"");
+  window.open("https://line.me/R/msg/text/?"+encodeURIComponent(msg),"_blank");
+});
+get("pay-start").addEventListener("click",()=>{
+  get("pay-step2").hidden=false;
+  get("pay-last5").focus();
+});
+const CODE_HASHES=new Set(["d7ed59ab88a5d1629dbbd340d91cfb57d5d845f6d0be6cffe1a2c9420d6f7e05", "c144c2d90508520ba16aded861dcc8687b1d1221cec50877bcb32fc07d789897", "f5de95d77cc6a69f356b9d33e1f90a9cd8e5cb408207c6188eab1d719ba1f0f7", "e91c5e309bcea281ffb08b183c8bf56cff79c1bbc99a8e7c2a7d67e4cb3cdfc4", "7f951d689025f90acd7e75d0696423a04b6fd8987b74341d9a154d84b2923e93", "4ccfdd20d5dbc9d60428fd6f3de8b6278f8886598b7639991b7bc8a6c0bb94a5", "de01c6c2696e66e87675c72648762935f0086eb2b724f6914b845e2276367573", "af4135db0c893c59c28a1b42f13018d342fe7102724c2b8c0b7c7469e54b9a9b", "4c3c1c9a992cc597903d2bfd6988a0c4eaa3be7708f0b3df3b00d4fa8b36d09f", "41e25bb9f08505f516b7471bf8f283ea7a4c716d3a01c76789b02e23a843c547", "4963fd68e47ece021b803cab816e2893603d85044642d71a46c94997146a87e1", "39ce085e0a43dda1ade9dad53c7c6f0a7572f7f0e83babb11e38c140c21ed1e1", "7e76b82232df5cd31b869e22d5afe4c7ee88fca4a34b9a8d45fe6961ce00248e", "9b65978e121316c3d7b458f681633e6ca1d98c4194519e581b5ef83b2d92b28b", "7209fdb789d07ba847f9651edf1d25c523cf0dc6cb2458ad6f02089bca6ddf45", "de1870d93310761011dd3c363d6ba61dea0d26c6516907837e6b4ef1c192cb94", "358aa944d2a2d1795d5ae89bc83da0366a16d21eeead221c23e8355cbd614297", "d3d530d984155a55217f83910d23e8ace9ee9d9fa99800022d3f9126f0f09090", "e36bab5a7a85ac77917ef74fcd06049789c7406f09e9e86368c777901109c6f7", "d104646648f322eb90dd4bd78d8d1475fe5203b24b55b877218f92a8c3d43f76", "36458b3c9ef34794acba80130857894d9b141e2c9b65704ddeb26756a26d2438", "3f0fa272659994bafd1925b6e8c7272325c955cbb60901cab9d88bb50cc5c12d", "42d89d940c03417b01b71c097d9c71ea51baea2d1f62f97d6b9307117c4d7332", "df3cca7db7f816cdd14170962f177cfa58ccda4c3d8574fb5233916fce603722", "b3cfc7b2dbdaa6a800d5a6d7d27018648c27e4e3312c019feb2bbfffc42db151", "06523f5a9e5e50ceb62d922387740923c4b7faf02f8da6af01cb2d8a619d33fa", "25d87fdfebd9a3c2b6bb61b01cf27d7fcd05354f5e6729169dfaab08dcc738b4", "6b0873efc79b2d1a4f9e4b48554e2aab901f71d29ec43857fb7e2a2845eea46a", "141d56de1af0eaf25cc75f04e7f696c47d61a60207d300c8fb0af609e4cb9122", "baf9b0b352a32794f3edd291d378dc68e957a14b4c16b9d91e073ab86b2a046e", "36a51f42b206e78cf687677fa261ea74a195439e31bfb58d4e51757ab6c795c8", "e4a5c74d2f60bae7e246cc599f405d3416c87722b9057effce6be4f10ee44c32", "1aa44a34d0ee80a1fe755d55530f7d2d1bb9baff3f85fddaf19b69db75a77731", "0ba283d8f3005f1221d8b0fab8f3babb9adffce5598f59da2d54d47b97d91535", "242bab30abfec084d9698d3a1bbe234174bd2d9bfdc70bd9fce3a50907ee5ff6", "e595cb7a290338aee8ed4a3c17cfd31864ebe174081e5d402959afc0f02fa6e5", "04672b060d134483e165d0a7124603e2eebb36cd4b0b64f860d5520fb3bcfc67", "b87a8053fcdb06677d39d72e98beb5001fd0bd87fad8d5a5fe5b499b0aeb693c", "69d74bc1bd7f3f25c2dcf121f683cf06f9c5472e09bbee27a19c57983afa33f2", "3deab3a4bf7f549e7d28487bdfc929ad944b822df8593fedf2a2fbbc341a6224", "ca06322c4ec38155f449937dafc7c117e550559bc6dea248cb779ab1687c9d60", "57f335de959eb6fcfcd6b22a276dfe4eedd63af5983ac315932533f76b8b6664", "daa85d23fff37f62a94c889a46d987e5a31651eaa80faebe58401b3e14021e69", "44fbde893ad4a54a5ab15ee2a96c894aa5c07aae60a8ec5ff4000b6b56745b70", "4b1bacf0cdde1a5cb8466a05239e421fa629d6020ff5eca048a525a13620b934", "f1309539434b0a05f5196aa3ffcab2353001f297aecf5f89a8b643dfce87e8f6", "5defb3c113456c82abeca599b6afc7ca1cf41a94331ed1049533e30f1e25870e", "73044f71f9420aa9721bd685d6da3f008a1993bb34198ee8d782bc227d298007", "a46416be672313ddfcb180a0fd29f62b49e61e07271f08558f48c0a20e9d748d", "e899a5ff8aa1c8a8d0be24d414a77a6af0ec44c0c604a3db283201f6de2ca1c0"]);
+get("pay-confirm").addEventListener("click",async()=>{
+  const v=get("pay-last5").value.trim().toUpperCase();
+  if(!v){ get("pay-error").textContent="請輸入解鎖碼。"; return; }
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(!CODE_HASHES.has(hex)){ get("pay-error").textContent="解鎖碼不正確，請確認後再試，或向老師索取。"; return; }
+  get("pay-error").textContent="";
+  try{ localStorage.setItem(UNLOCK_KEY,"1"); localStorage.setItem(LAST5_KEY,v); }catch(e){}
+  applyUnlock();
+  get("paywall").scrollIntoView({block:"start",behavior:"smooth"});
+});
+get("download-report").addEventListener("click",async()=>{
+  const btn=get("download-report"); const orig=btn.textContent; btn.textContent="產生 PDF 中，請稍候…"; btn.disabled=true;
+  const src=document.getElementById("results");
+  try{
+    await html2pdf().set({margin:8,filename:"天賦數字完整報告.pdf",image:{type:"jpeg",quality:0.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"]}}).from(src).save();
+  }catch(err){
+    window.print();
+  }
+  btn.textContent=orig; btn.disabled=false;
+});
 get("example").textContent="例如 1970 年 7 月 17 日出生：主性格 5，事業動機碼 876、內在家庭碼 178、坐鎮碼 685。";
 </script>
-
-<script>
-(function(){
-  var END = new Date("2027-01-09T23:59:59+08:00").getTime();
-  if (Date.now() > END) {
-    document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><div style="font-size:1.6rem;letter-spacing:.2em;color:#c9a24d;margin-bottom:14px">免費試用已結束</div><p style="color:#b8a888;line-height:1.9">天賦數字全息圖的限時免費開放已於 2027 年 1 月 9 日結束。<br>想繼續看完整解析，歡迎使用完整報告版。</p><p style="margin-top:22px"><a href="https://zhuzhu-aroma-studio.github.io/life-number-report-Liuyu7927/" style="display:inline-block;border:1.5px solid #c9a24d;color:#c9a24d;border-radius:999px;padding:10px 26px;text-decoration:none;letter-spacing:.1em">前往完整報告版</a></p></div></div>';
-    return;
-  }
-  var main = document.querySelector('main');
-  if (main) {
-    var bar = document.createElement('div');
-    bar.style.cssText = 'text-align:center;padding:10px 14px;margin:0 auto 18px;max-width:640px;border:1px solid #c9a24d;border-radius:10px;color:#c9a24d;letter-spacing:.12em;font-size:.95rem';
-    bar.textContent = '限時免費開放至 2027 年 1 月 9 日';
-    main.insertBefore(bar, main.firstChild);
-  }
-})();
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </body>
 </html>
